@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
     class Config:
-        env_file = ".env"
+        env_file = "../.env"
         extra = "ignore"  # This tells Pydantic to ignore extra fields
         
     def get_database_url(self) -> str:

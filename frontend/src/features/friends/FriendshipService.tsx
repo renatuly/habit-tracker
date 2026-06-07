@@ -21,7 +21,9 @@ export interface Friendship {
 export const friendshipService = {
   // Existing methods...
   searchUsers: async (username: string) => {
-    const res = await apiClient.get<User[]>(`/friendships/search?username=${username}`);
+    const res = await apiClient.get<User[]>("/friendships/search", {
+      params: { username },
+    });
     return res.data;
   },
 

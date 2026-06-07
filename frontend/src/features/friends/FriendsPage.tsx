@@ -108,6 +108,41 @@ export function FriendsPage() {
             />
             <Button colorScheme="green" onClick={handleSearch} isLoading={isSearching}>Search</Button>
           </HStack>
+          {!!searchQuery.trim() && !isSearching && (
+            <VStack align="stretch" spacing={2} mt={4}>
+              {searchResults.length === 0 ? (
+                <Text fontSize="sm" color="gray.500">No users found.</Text>
+              ) : (
+                searchResults.map((user) => (
+                  <Flex
+                    key={user.id}
+                    p={3}
+                    borderWidth="1px"
+                    borderRadius="md"
+                    justify="space-between"
+                    align="center"
+                  >
+                    <HStack>
+                      <Avatar
+                        size="sm"
+                        name={user.username}
+                        src={user.profile_picture ? user.profile_picture : undefined}
+                      />
+                      <Box>
+                        <Text fontWeight="bold">{user.username}</Text>
+                        {user.full_name && (
+                          <Text fontSize="xs" color="gray.500">{user.full_name}</Text>
+                        )}
+                      </Box>
+                    </HStack>
+                    <Button size="sm" colorScheme="green" onClick={() => onSendRequest(user.id)}>
+                      Add friend
+                    </Button>
+                  </Flex>
+                ))
+              )}
+            </VStack>
+          )}
         </Box>
 
         <Tabs variant="enclosed" colorScheme="green">
@@ -134,7 +169,10 @@ export function FriendsPage() {
                     position="relative"
                   >
                     <HStack>
-                      <Avatar name={friend.username} src={friend.profile_picture} />
+                      <Avatar
+                        name={friend.username}
+                        src={friend.profile_picture ? friend.profile_picture : undefined}
+                      />
                       <Box>
                         <Text 
                           as={RouterLink} 
